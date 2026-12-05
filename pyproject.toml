@@ -19,6 +19,7 @@ LinkedIn = "https://in.linkedin.com/in/dhruvpratapsingh30"
 Portfolio = "https://iamdpsingh.vercel.app/"
 
 [project.scripts]
+10k-risk-language-detector-workspace = "risk_language_detector.workspace:main"
 10k-risk-language-detector = "risk_language_detector.boundary:main"
 
 [dependency-groups]
