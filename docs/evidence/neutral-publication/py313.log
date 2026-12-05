@@ -1,0 +1,11 @@
+.......................................                                  [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.12-final-0 _______________
+
+Coverage JSON written to file .local/rename-coverage313.json
+Required test coverage of 90% reached. Total coverage: 94.16%
+39 passed in 1.79s
+Using CPython 3.12.12 interpreter at: /opt/homebrew/opt/python@3.12/bin/python3.12
+Removed virtual environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/standalone-publication-20261205/py313/10k-risk-language-detector
+Creating virtual environment at: /Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/standalone-publication-20261205/py313/10k-risk-language-detector
+Installed 51 packages in 301ms

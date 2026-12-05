@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "arthaventure-10k-risk-language-detector"
+name = "10k-risk-language-detector"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

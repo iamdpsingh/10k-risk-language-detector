@@ -24,15 +24,15 @@ Limits: 2 MB request/policy file each, 4,000 source records maximum, 34 signific
 
 ```sh
 uv sync --locked --python 3.12
-uv run --locked arthaventure-10k-risk-language-detector run --file examples/request.json --policy examples/policy.json --principal researcher
-uv run --locked arthaventure-10k-risk-language-detector run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
-uv run --locked arthaventure-10k-risk-language-detector schema --kind payload
+uv run --locked 10k-risk-language-detector run --file examples/request.json --policy examples/policy.json --principal researcher
+uv run --locked 10k-risk-language-detector run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
+uv run --locked 10k-risk-language-detector schema --kind payload
 uv run --locked ruff check .
 uv run --locked ruff format --check .
-uv run --locked pytest --cov=av_risk_10k_risk_language_detector --cov-report=term-missing --cov-fail-under=90
+uv run --locked pytest --cov=risk_language_detector --cov-report=term-missing --cov-fail-under=90
 uv build --no-build-isolation
-uv export --locked --format requirements.txt --no-emit-project --all-groups --output-file /tmp/arthaventure-10k-risk-language-detector-requirements.txt
-uv run --locked pip-audit --disable-pip --require-hashes -r /tmp/arthaventure-10k-risk-language-detector-requirements.txt --progress-spinner off
+uv export --locked --format requirements.txt --no-emit-project --all-groups --output-file /tmp/10k-risk-language-detector-requirements.txt
+uv run --locked pip-audit --disable-pip --require-hashes -r /tmp/10k-risk-language-detector-requirements.txt --progress-spinner off
 ```
 
 Use an isolated `UV_PROJECT_ENVIRONMENT` for the Python 3.13 matrix. CI definitions pin official checkout/setup-uv action commits, use read-only repository permission and repeat offline functional tests plus separately network-dependent dependency audits. The CI file exists locally; no hosted CI run is claimed until the project has a remote and actual run evidence.

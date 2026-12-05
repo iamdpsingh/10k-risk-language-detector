@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from av_risk_10k_risk_language_detector.boundary import digest, execute
+from risk_language_detector.boundary import digest, execute
 
 
 def calculate(sample, policy):
