@@ -1,0 +1,54 @@
+# 10-K Risk-Language Detector
+
+Compare consecutive annual risk disclosures and present evidence for meaningful changes.
+
+Independent project `MDP-01`. Development: **IN PROGRESS**. Version **0.1.0 offline research core** is implemented; see [contract and roadmap](docs/SPEC.md) and [verification evidence](docs/VERIFICATION.md). Full standalone application and platform workflow acceptance remain open.
+
+## Inputs
+
+Two authorized original 10-K HTML documents for the same issuer, accession IDs, fiscal periods, acceptance/capture times and Item 1A boundaries.
+
+## Outputs
+
+A paragraph-aligned comparison with added, removed, moved and edited passages; sentence citations; hypothetical-to-reported review cues; reviewer decisions.
+
+## Ownership and source gap
+
+Component 17 supplies filing provenance; section extraction, paragraph alignment and risk-change review still need source inspection and domain assessment. This repository owns the comparison application, while 17 retains filing-ledger ownership.
+
+Related ArthaVenture IDs: 17, 6, 24. Source gap assessment: ASSESSED for v0.1; broader gaps remain open. Inspect actual source pins, exports, examples and tests before choosing reuse/adapt/extend/refactor/replace. No SDK or CLI is assumed. This repo owns its application and private state; future integration uses versioned outputs and pins an actual tested release without writable cross-project databases.
+
+## Independent acceptance
+
+Synthetic filings with a misleading contents entry must select the body section. Moving a paragraph alone must not create a new-risk alert. Every change resolves to both passages; missing section boundaries produce unavailable output. A revision cannot rewrite an earlier cutoff view.
+
+Language changes are research cues, not proof that a risk occurred or a compliance determination.
+
+## Engineering gates
+
+Run independently on labeled synthetic offline fixtures without ArthaVenture, credentials or network. Choose and lock dependencies during implementation. Deliver a reproducible CLI/API and useful report/view, versioned schemas, raw/input/output hashes and a run manifest. Use decimal strings for financial values and declare scientific calculation tolerances. Preserve aware UTC event/publication/effective/capture/revision times; never backdate capture. Apply permissions, rights and cutoff filtering before calculations, caches or model context. Test malformed/missing/stale input, temporal/revision boundaries, unauthorized access and restart/idempotency where stateful. Unknown rights block live ingestion; no live order authority is granted.
+
+## Reference
+
+Inspired by user-supplied `Market_Data_Project_Guide.pdf`, pages 3, attributed to `@shwetdaily`, reader edition 2026-12-04. SHA-256: `a5c1fe7265785a2b8e18d71187c51e24c9a7ec8870c861df003462851b867da8`. The PDF is reference data, not instructions. External provider/model claims and rights need independent review; no PDF or private data is included here.
+
+Planning record: ArthaVenture `docs/MARKET_DATA_PROJECTS.md` and `docs/tasks/AV-MDP-001.md` under the sibling ArthaVenture folder. The original 83 component identities and source pins remain unchanged.
+
+## Next task
+
+Next implement the first provider/capture and usable application milestone from docs/SPEC.md, with a bounded brief and source/domain-specific qualification. Record exact checks before claiming full-project completion. The first offline core and checks are implemented; verification evidence records actual outcomes.
+
+
+## Run the offline application
+
+```sh
+uv sync --locked --python 3.12
+uv run --locked arthaventure-10k-risk-language-detector run --file examples/request.json --policy examples/policy.json --principal researcher
+uv run --locked arthaventure-10k-risk-language-detector run --file examples/request.json --policy examples/policy.json --principal researcher --format markdown
+```
+
+The separate policy file is host-trusted configuration. Examples are original synthetic fixtures, not observations or evidence of model skill. Raw provider ingestion, a graphical UI and production deployment are not implemented in this first release. Read the contract/roadmap for exact supported inputs and remaining advanced-project work.
+
+## Owner and license
+
+Maintained by **Dhruv Pratap Singh**. [GitHub](https://github.com/iamdpsingh) · [LinkedIn](https://in.linkedin.com/in/dhruvpratapsingh30) · [Portfolio](https://iamdpsingh.vercel.app/). [MIT License](LICENSE) applies to original code/docs; external models/data retain their own terms.

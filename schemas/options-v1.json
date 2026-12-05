@@ -1,0 +1,14 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "minimum_similarity": {
+      "default": 0.55,
+      "maximum": 1,
+      "minimum": 0.3,
+      "title": "Minimum Similarity",
+      "type": "number"
+    }
+  },
+  "title": "Options",
+  "type": "object"
+}

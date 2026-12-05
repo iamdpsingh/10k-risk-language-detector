@@ -1,0 +1,39 @@
+{
+  "schema_version": "mdp-request-v1",
+  "dataset_id": "synthetic-v1",
+  "as_of": "2026-12-01T00:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "synthetic-1",
+      "published_at": "2026-11-01T00:00:00Z",
+      "captured_at": "2026-11-01T00:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "67b98146c7a3d6b41792c7a69d548b0e44bb1a0a046548e1588ebe7c2797341b",
+      "payload": {
+        "issuer": "SYNTHETIC",
+        "accession": "filing-2024",
+        "fiscal_year": 2024,
+        "html": "<h2><a href=\"#risk\">Item 1A Risk Factors</a></h2><h2>Item 1A. Risk Factors</h2><p>Supplier delays could interrupt production in March.</p><p>Currency fluctuations affect costs.</p><h2>Item 1B. Other</h2>"
+      }
+    },
+    {
+      "source_id": "synthetic-2",
+      "published_at": "2026-11-01T00:00:00Z",
+      "captured_at": "2026-11-01T00:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "f3367cec880b15263075242ce8f8063c8645397dc6dd133b927a06a073afd798",
+      "payload": {
+        "issuer": "SYNTHETIC",
+        "accession": "filing-2025",
+        "fiscal_year": 2025,
+        "html": "<h2>Item 1A. Risk Factors</h2><p>Currency fluctuations affect costs.</p><p>Supplier delays interrupted production in March.</p><h2>Item 1B. Other</h2>"
+      }
+    }
+  ],
+  "options": {
+    "minimum_similarity": 0.5
+  }
+}

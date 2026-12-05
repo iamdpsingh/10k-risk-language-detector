@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "issuer": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Issuer",
+      "type": "string"
+    },
+    "accession": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Accession",
+      "type": "string"
+    },
+    "fiscal_year": {
+      "maximum": 2200,
+      "minimum": 1900,
+      "title": "Fiscal Year",
+      "type": "integer"
+    },
+    "html": {
+      "maxLength": 500000,
+      "minLength": 1,
+      "title": "Html",
+      "type": "string"
+    }
+  },
+  "required": [
+    "issuer",
+    "accession",
+    "fiscal_year",
+    "html"
+  ],
+  "title": "Filing",
+  "type": "object"
+}
