@@ -1,0 +1,29 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_workspace.py:1:1
+   |
+ 1 | / import copy
+ 2 | | from contextlib import closing
+ 3 | | import json
+ 4 | | import sqlite3
+ 5 | | from datetime import UTC, datetime, timedelta
+ 6 | | from pathlib import Path
+ 7 | |
+ 8 | | import pytest
+ 9 | |
+10 | | from risk_language_detector.workspace import Workspace, main
+   | |____________________________________________________________^
+11 |
+12 |   NOW = datetime(2026, 12, 5, 18, tzinfo=UTC)
+   |
+help: Organize imports
+  |
+1 | import copy
+  - from contextlib import closing
+2 | import json
+3 | import sqlite3
+4 + from contextlib import closing
+5 | from datetime import UTC, datetime, timedelta
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
