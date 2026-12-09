@@ -45,3 +45,11 @@ Use an isolated `UV_PROJECT_ENVIRONMENT` for the Python 3.13 matrix. CI definiti
 4. Usable application: typed service boundary and accessible keyboard/mobile research UI with source drill-down, cutoff/freshness warnings, proper charts and export. Add API identity/entitlements and cache isolation before multi-user deployment. The initial Markdown/JSON reports do not close full UI acceptance.
 5. Operations: workload-specific performance/latency/cost targets, observed benchmarks on declared hardware/data sizes, structured redacted logs/traces, dependency/SBOM review and CI provenance, packaging/install checks, incident/backup/restore drills and deployment decisions. No production/security/scale certification follows from passing local tests.
 6. Combined platform: pin a tested release in financial-platform-context, validate actual producer-to-consumer contracts and map source identity, currency/unit/time/rights semantics for each owning domain. An eight-result research bundle is the initial verified boundary, not all-83 end-to-end completion. ArthaVenture integrates through its own explicit implementation task and retains deterministic execution/risk authority.
+
+## Item 1A filing layouts
+
+The detector recognizes explicit heading elements and exact SEC item titles in leaf paragraphs and divs. Navigation tables, link-only headings, inline XBRL hidden sections and hidden HTML blocks cannot establish section boundaries. Exactly one body Item 1A and a subsequent Item 1B, 1C or 2 boundary are required. The paragraph citation is a zero-based index into the extracted text blocks. Review alternate layouts against the original filing before drawing conclusions.
+
+Exact matches are resolved before token alignment. The product of the two unmatched token totals must fit 20 million. Larger comparisons fail without returning a partial diff. Input HTML remains capped by the existing contract. Stylesheet visibility, table narrative, arbitrary filing layouts and independent evaluation against a filing corpus remain outside this increment.
+
+Run `uv run --locked pytest tests/test_section_layout.py` to reproduce styled headings, misleading navigation, missing or ambiguous boundaries and the work limit.
