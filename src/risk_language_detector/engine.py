@@ -27,37 +27,67 @@ def payload_schema():
     return Filing.model_json_schema()
 
 
+ITEM = re.compile(r"item\s+(1a|1b|1c|2)\s*[.:–—-]?\s*(.*)", re.I)
+TITLES = {
+    "1a": "risk factors",
+    "1b": "unresolved staff comments",
+    "1c": "cybersecurity",
+    "2": "properties",
+}
+
+
 def extract(html):
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style", "nav"]):
+    for tag in soup(["script", "style", "nav", "template", "ix:hidden", "ix:header"]):
         tag.decompose()
-    starts = []
-    for tag in soup.find_all(re.compile(r"^h[1-6]$")):
-        if tag.find("a", href=True) or tag.find_parent("a") or tag.find_parent("table"):
-            continue
-        if re.fullmatch(
-            r"item\s+1a\.?\s*(?:risk\s+factors\.?)?", tag.get_text(" ", strip=True), re.I
+    for tag in soup.select("[hidden], [aria-hidden=true]"):
+        if tag.parent is not None:
+            tag.decompose()
+    blocks = []
+    for tag in soup.find_all(["p", "div", "h1", "h2", "h3", "h4", "h5", "h6"]):
+        if tag.find_parent(["table", "a"]) or tag.find(
+            ["p", "div", "table", "h1", "h2", "h3", "h4", "h5", "h6"]
         ):
-            starts.append(tag)
+            continue
+        if tag.find("a", href=True):
+            # Inline citations are valid evidence. A block consisting of one link is
+            # treated as navigation for the purpose of recognizing headings only.
+            linked = bool(
+                tag.get_text(" ", strip=True) == tag.find("a", href=True).get_text(" ", strip=True)
+            )
+        else:
+            linked = False
+        text = " ".join(tag.get_text(" ", strip=True).split())
+        if not text:
+            continue
+        match = ITEM.fullmatch(text) if len(text) <= 80 and not linked else None
+        section = None
+        if match:
+            number, title = match.groups()
+            number = number.lower()
+            title = title.rstrip(".").strip().lower()
+            if (
+                title == TITLES[number]
+                or tag.name.startswith("h")
+                and (number != "1a" or not title)
+            ):
+                section = number
+        blocks.append((section, tag.name, text))
+
+    starts = [i for i, (section, _, _) in enumerate(blocks) if section == "1a"]
     if len(starts) != 1:
         raise ValueError("Unique body Item 1A heading required")
     result = []
-    ended = False
-    for tag in starts[0].find_all_next():
-        if re.fullmatch(r"h[1-6]", tag.name or "") and re.match(
-            r"item\s+(?:1b|1c|2)\b", tag.get_text(" ", strip=True), re.I
-        ):
-            ended = True
+    for section, tag, text in blocks[starts[0] + 1 :]:
+        if section in {"1b", "1c", "2"}:
+            if result:
+                return result
             break
-        if tag.name == "p" and not tag.find_parent("table"):
-            text = " ".join(tag.get_text(" ", strip=True).split())
-            if text:
-                if len(text) > 4000:
-                    raise ValueError("Paragraph length budget exceeded")
-                result.append(text)
-    if not ended or not result or len(result) > 100:
-        raise ValueError("Bounded nonempty section and closing heading required")
-    return result
+        if tag in {"p", "div"}:
+            if len(text) > 4000 or len(result) >= 100:
+                raise ValueError("Paragraph length or count budget exceeded")
+            result.append(text)
+    raise ValueError("Bounded nonempty section and closing heading required")
 
 
 def analyze(records, raw_options, as_of):
@@ -121,14 +151,19 @@ def analyze(records, raw_options, as_of):
             matched_right.add(j)
             add(i, j, "unchanged" if i == j else "moved", 1.0)
     candidates = []
-    for i, a in enumerate(left):
-        if i in matched_left:
-            continue
-        for j, b in enumerate(right):
-            if j in matched_right:
+    left_tokens = {i: a.split() for i, a in enumerate(left) if i not in matched_left}
+    right_tokens = {j: b.split() for j, b in enumerate(right) if j not in matched_right}
+    if sum(map(len, left_tokens.values())) * sum(map(len, right_tokens.values())) > 20_000_000:
+        raise ValueError("Changed paragraph comparison budget exceeded")
+    for i, a in left_tokens.items():
+        for j, b in right_tokens.items():
+            matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
+            if (
+                matcher.real_quick_ratio() < options.minimum_similarity
+                or matcher.quick_ratio() < options.minimum_similarity
+            ):
                 continue
-            # Token similarity limits matching work for lengthy disclosures.
-            score = difflib.SequenceMatcher(None, a.split(), b.split(), autojunk=False).ratio()
+            score = matcher.ratio()
             if score >= options.minimum_similarity:
                 candidates.append((-score, i, j))
     for negative, i, j in sorted(candidates):
@@ -150,5 +185,5 @@ def analyze(records, raw_options, as_of):
         "algorithm": "exact-first token similarity, deterministic greedy one-to-one alignment",
     }, [
         "Review cues are lexical hypotheses, not proof that a risk occurred.",
-        "This release requires explicit h1-h6 section headings; unsupported filing layouts are rejected.",
+        "Section detection uses explicit headings or exact SEC item titles in leaf blocks. Review source boundaries.",
     ]
